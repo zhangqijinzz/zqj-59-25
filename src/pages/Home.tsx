@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Bird, Sprout, Shield, Compass, Sparkles, Flame, Gift } from "lucide-react";
+import { Bird, Sprout, Shield, Compass, Sparkles, Flame, Gift, Calendar } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import GooseMascot from "@/components/common/GooseMascot";
 import MoodPicker from "@/components/common/MoodPicker";
 import FeatureCard from "@/components/common/FeatureCard";
@@ -14,7 +15,9 @@ const GREETINGS = [
 ];
 
 export default function Home() {
-  const { streakDays, checkIn, lastSignDate, addCoins } = useUserStore();
+  const navigate = useNavigate();
+  const { streakDays, checkIn, lastSignDate, addCoins, getMissedDays } = useUserStore();
+  const missedDays = getMissedDays();
   const [greeting] = useState(
     () => GREETINGS[Math.floor(Math.random() * GREETINGS.length)]
   );
@@ -124,6 +127,18 @@ export default function Home() {
           >
             <Sparkles size={18} />
             {todayChecked ? "今日已签到" : "每日签到"}
+          </button>
+          <button
+            onClick={() => navigate("/signin-history")}
+            className="flex items-center gap-2 px-4 py-2 rounded-full font-medium bg-white text-gray-600 shadow-soft hover:bg-gray-50 transition-all relative"
+          >
+            <Calendar size={18} />
+            签到日历
+            {missedDays.length > 0 && (
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                {missedDays.length}
+              </span>
+            )}
           </button>
         </div>
 
